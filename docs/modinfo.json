@@ -1,0 +1,30 @@
+{
+  // 必填。与资源文件的 ID 或 Lua 模块目录名一致，更新时沿用。
+  "id": "example-resource",
+  // 必填。可以把 title 换成 name。
+  "title": "示例资源包",
+  // 必填。填写 Mod 自己的版本。
+  "version": "1.2.3",
+  // 必填。资源包填 pak，脚本模块填 script。
+  "type": "pak",
+  "description": "在这里说明 Mod 的功能。",
+  "authors": ["示例作者"],
+  "contact": "通过仓库 Issues 联系",
+  // 可选。填写适配的 Steam Build ID 字符串，例如 ["27304004"]。空数组表示未声明。提供 GitHub 更新时必须填入支持的 Build。
+  "builds": ["27304004"],
+  // 可选。资源包优先级为 0 到 999，默认 50。数值越大越靠上。
+  "priority": 50,
+  // 可选。发布前换成自己的公开仓库地址。单仓多包用 id-版本号.zip，单仓单包也可用 id.zip 搭配 v1.2.3 标签。
+  "github": "https://github.com/owner/repo",
+  // 如果随包提供了图标，取消下一行的注释，并把图标放在本文件同级。
+  // "icon": "icon.png",
+  "dependencies": [
+    // 没有依赖时保留空数组。多条依赖在对象之间加逗号。根据实际情况填写 exact 或 min 和 max。
+    // {"id": "example-base", "min": "1.0.0", "max": "2.*", "optional": true}
+    // 互斥项可写为 {"id": "example-conflict", "incompatible": true}
+  ],
+  // 分别标注仅客户端、仅服务端和是否会修改存档。
+  "clientSideOnly": true,
+  "serverSideOnly": false,
+  "saveGameAltering": false
+}
