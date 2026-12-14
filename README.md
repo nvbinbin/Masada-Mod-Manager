@@ -1,15 +1,19 @@
 # Masada Mod 管理器
 
-Masada Playtest 的非官方 Mod 管理工具。Windows x64 便携版，需要 .NET Framework 4.8。[下载 v1.5.1 标准版 ZIP](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.1/MasadaModManager-v1.5.1-win-x64.zip)
+Masada Playtest 的非官方 Mod 管理工具。Windows x64 便携版，需要 .NET Framework 4.8。[下载 v1.5.2 标准版 ZIP](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.2/MasadaModManager-v1.5.2-win-x64.zip)
 
 ## 安装和使用
 
 1. 已有旧版时先退出旧程序。解压新 ZIP，在解压目录运行 `MasadaModManager.exe`。已有 Mod 的开关、优先级和本机 `Tempo.ini` 可继续使用。
 2. 核对顶部的游戏目录。未检测到时点「选择目录」，选择 Masada 游戏根目录或 `Masada.exe`。
 3. 可直接拖入资源包、Tempo 或纯 Lua ZIP，或在「在线 Mod」选择单项安装或「安装五件套」。只想加入 Build `27304004` 的 CN NVCX 时，选「同步服务器」。首次同步只需安装并启用同批的介绍补全和道具与蓝图名称，名称包优先。其他 Mod 按需安装。[独立 Mod 下载及手动安装](https://github.com/nvbinbin/Masada-Mods)
-4. 在「我的 Mod」调整开关和优先级，点「应用更改」。游戏正在运行时，先保存进度，再按提示重启应用，或退出游戏后应用。
+4. 在「我的 Mod」调整资源包和时间开关的启用状态与优先级，点「应用更改」。游戏正在运行时，先保存进度，再按提示重启应用，或退出游戏后应用。
 
-## 可选模块
+## 在「我的 Mod」管理模块
+
+1.5.2 会在列表顶部显示已安装的「周围仓库」「小队工业」及其他已管理的 UE4SS 模块。可按名称、ID 或文件名搜索，选中后查看详情、启停或卸载。升级后保留已有开关，无需重装。模块单独确认，不参与排序和资源批量启停。
+
+## 安装和更新可选模块
 
 打开「在线 Mod」，管理器按签名清单显示已收录的兼容版本。退出游戏后，选择「周围仓库」或「小队工业」，核对作者和用途，再点「安装」。首次安装保持停用。点「启用」后，下次启动游戏时加载。更新保留原有开关。已使用独立安装器的玩家可在文件完全匹配时选择「接管」。
 
@@ -33,4 +37,4 @@ Masada Playtest 的非官方 Mod 管理工具。Windows x64 便携版，需要 .
 
 ## 旧版归档
 
-1.5.0 可直接使用「管理器更新」。v1.4.0 和 v1.4.1 的发布页和附件继续留在原仓。要升级到本仓的新版本，请按上方步骤手动下载、解压并运行。更多操作见管理器 ZIP 内的 `使用说明.txt`。[v1.4.0](https://github.com/nvbinbin/Masada-Mods/releases/tag/v1.4.0) · [v1.4.1](https://github.com/nvbinbin/Masada-Mods/releases/tag/v1.4.1)
+1.5.0 和 1.5.1 可直接使用「管理器更新」。v1.4.0 和 v1.4.1 的发布页和附件继续留在原仓。要升级到本仓的新版本，请按上方步骤手动下载、解压并运行。更多操作见管理器 ZIP 内的 `使用说明.txt`。[v1.4.0](https://github.com/nvbinbin/Masada-Mods/releases/tag/v1.4.0) · [v1.4.1](https://github.com/nvbinbin/Masada-Mods/releases/tag/v1.4.1)
