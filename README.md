@@ -2,6 +2,9 @@
 
 Masada Playtest 的非官方 Mod 管理工具，支持在线安装、本地导入和版本更新。
 
+> [!WARNING]
+> **v1.5.4 主程序有两条告警，建议暂缓安装或升级。** 2026 年 12 月 15 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/309612ea81ac3b5a6b632f4d081c8cfb4536e7097851a5b2badd172abda450c1/detection)中，APEX 和 Trapmine 将解压后的 MasadaModManager.exe 标为恶意，64 个引擎未检出，3 个不支持。原因待复核，尚不能确认感染或误报。
+
 **[下载标准版 v1.5.4（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.4/MasadaModManager-v1.5.4-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
 
 Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
@@ -34,7 +37,7 @@ Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 ## 文件核对
 
-- **管理器**　[按 SHA-256 查询 v1.5.4 主程序的 VirusTotal 报告](https://www.virustotal.com/gui/file/309612ea81ac3b5a6b632f4d081c8cfb4536e7097851a5b2badd172abda450c1/detection)。可对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.4)分别核对 ZIP 和解压后的 EXE。
+- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.4)分别核对 ZIP 和解压后的 EXE。
 - **Mod**　[逐文件查看 Lua、DLL 和 UE4SS 报告](https://github.com/nvbinbin/Masada-Mods#文件扫描)。管理器里的检测数字只对应模块的 DLL。超时、失败和不支持的引擎不计入分母。「无记录」表示没有匹配该文件的报告。
 
 DLL 和脚本可以使用游戏进程的权限读写文件。扫描可能误报或漏报，请只启用来源可信的模块。
