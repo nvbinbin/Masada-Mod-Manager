@@ -3,13 +3,24 @@
 Masada Playtest 的非官方 Mod 管理工具，支持在线安装、本地导入和版本更新。
 
 > [!WARNING]
-> **v1.5.4 主程序有两条告警，建议暂缓安装或升级。** 2026 年 12 月 15 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/309612ea81ac3b5a6b632f4d081c8cfb4536e7097851a5b2badd172abda450c1/detection)中，APEX 和 Trapmine 将解压后的 MasadaModManager.exe 标为恶意，64 个引擎未检出，3 个不支持。原因待复核，尚不能确认感染或误报。
+> **建议暂缓安装或升级到 v1.5.5。** 2026 年 12 月 16 日，APEX 和 Trapmine 将本版 EXE 标为恶意，64 个引擎未检出，3 个不支持。原因待复核。[查看主程序的 VirusTotal 报告](https://www.virustotal.com/gui/file/62baaefd14305803bc63bc7447a740584943c5cfc39f530d04a00bce3528561b/detection)
+>
+> 单独下载的 [NIYE MasadaCore DLL](https://www.virustotal.com/gui/file/167a8db87dccca7c413e6f9dc2efaa7b14fe7f605142cab1f650c73158000c25/detection) 有一条 Cynet 告警，建议暂缓启用前置和依赖它的五个模块。更新已安装的模块会保留原开关。
 
-**[下载标准版 v1.5.4（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.4/MasadaModManager-v1.5.4-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
+**[下载标准版 v1.5.5（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.5/MasadaModManager-v1.5.5-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
 
 Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 > **玩 CN NVCX 请勿安装「游戏内菜单」。安装后无法进入该服。** 已安装时请先退出游戏，点顶部「游戏内菜单」→「移除内置 Mod」→「确认移除」。移除菜单后，UE4SS 和其他脚本仍可使用。桌面管理器和 Ctrl + F10 快捷浮层都可独立使用。
+
+## v1.5.5 更新
+
+周围仓库、小队工业、自律、舰队任务和该死的空间站从 2.0.0 起共用一份 **NIYE MasadaCore**。每个功能包只含 Lua，前置带一个 DLL。管理器更新后，已有 Mod 仍保留当前版本。
+
+- **更新单个 Mod**　退出游戏，在「我的 Mod」选中它，点右侧「更新」。核对确认框中的前置和 DLL。管理器会移除对应的旧 DLL，保留原开关和设置。手动安装的旧版请先备份，再核对并接管。
+- **首次安装**　在「在线 Mod」选择要用的功能。只需安装一份前置。首次安装默认停用，后续启用时会列出需要一并启用的项目。
+- **导入分享包**　若本机缺少前置且缓存未命中，管理器会在确认框列出来源和大小，确认后再从所选来源获取。离线时请备好 `catalog-core.json`、前置 ZIP 和功能包。
+- **停用或回退**　停用或移除前置时，可一起停用依赖它的模块。取消确认会保留原开关。回退时点「在线 Mod」中的「版本」，旧版可能含独立 DLL，请先查看[对应版本的检测记录](https://github.com/nvbinbin/Masada-Mods#文件扫描)。
 
 ## 主要功能
 
@@ -37,7 +48,16 @@ Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 ## 文件核对
 
-- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.4)分别核对 ZIP 和解压后的 EXE。
+2026 年 12 月 16 日，本机 Microsoft Defender 扫描 v1.5.5 的 ZIP 和解压文件时未发现威胁。VirusTotal 对其中的 EXE 有两条恶意判定。APEX 返回 `Malicious`，Trapmine 返回 `suspicious.low.ml.score`。现有结果无法确认是否误报。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| 标准版 ZIP | `92d132e6e0b12b5711343e0393d7486e76475f5e81f300fa0a84bfed387aedb0` |
+| [MasadaModManager.exe](https://www.virustotal.com/gui/file/62baaefd14305803bc63bc7447a740584943c5cfc39f530d04a00bce3528561b/detection) | `62baaefd14305803bc63bc7447a740584943c5cfc39f530d04a00bce3528561b` |
+
+**旧版 v1.5.4** 2026 年 12 月 15 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/309612ea81ac3b5a6b632f4d081c8cfb4536e7097851a5b2badd172abda450c1/detection)中，APEX 和 Trapmine 将解压后的 MasadaModManager.exe 标为恶意，64 个引擎未检出，3 个不支持。原因待复核，尚不能确认感染或误报。
+
+- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.5)分别核对 ZIP 和解压后的 EXE。
 - **Mod**　[逐文件查看 Lua、DLL 和 UE4SS 报告](https://github.com/nvbinbin/Masada-Mods#文件扫描)。管理器里的检测数字只对应模块的 DLL。超时、失败和不支持的引擎不计入分母。「无记录」表示没有匹配该文件的报告。
 
 DLL 和脚本可以使用游戏进程的权限读写文件。扫描可能误报或漏报，请只启用来源可信的模块。
@@ -53,4 +73,4 @@ DLL 和脚本可以使用游戏进程的权限读写文件。扫描可能误报�
 
 在 ZIP 中加入 `modinfo.json` 和可选的 `icon.png`。一个 GitHub 仓库可以发布一个或多个 Mod。资源包和纯 Lua 模块首次导入后，玩家就能从你的仓库检查更新，无需先向公共清单投稿。
 
-[完整使用说明](docs/使用说明.txt) · [Mod 作者指南](docs/Mod作者指南.md) · [modinfo.json 示例](docs/modinfo.json)
+[完整使用说明](docs/使用说明.txt) · [Mod 作者指南](docs/Mod作者指南.md) · [NIYE MasadaCore 接口与示例](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r21/docs/NIYEMasadaCore.md) · [modinfo.json 示例](docs/modinfo.json)

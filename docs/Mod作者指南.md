@@ -23,7 +23,27 @@
 | `dependencies` | 选填。每项填目标 Mod 的 `id`，可用 `exact` 指定版本或用 `min`、`max` 填写版本范围。支持 `2.*` 和 `2.1.*`。`optional` 表示可选，`incompatible` 表示互斥。 |
 | `clientSideOnly`、`serverSideOnly`、`saveGameAltering` | 按实际情况填写布尔值，分别标注仅客户端、仅服务端及会修改存档。 |
 
-一键排序会把依赖其他包的资源放在所依赖的包上方，再按优先级从高到低排列，同分保留原顺序。检测到循环依赖时保留原列表。依赖和冲突会在列表提示，管理器不会替玩家安装或启用其他 Mod。脚本模块独立启停。
+一键排序会把依赖其他包的资源放在所依赖的包上方，再按优先级从高到低排列，同分保留原顺序。检测到循环依赖时保留原列表。依赖和冲突会在列表提示，普通依赖只作提示。共享前置按下述签名清单规则处理。
+
+## 使用 NIYE MasadaCore
+
+在游戏线程里通过 `NIYEMasadaCore.Open(1, "Fleet")` 取得接口。脚本应在安装钩子或定时器前确认前置可用。菜单页、切换世界时可能尚无有效舰船，稍后再读。
+
+```lua
+local core = NIYEMasadaCore
+if type(core) ~= "table" or type(core.Open) ~= "function" then
+    print("[Example] 请先启用 NIYE MasadaCore 1.x\n")
+    return
+end
+local api, err = core.Open(1, "Fleet")
+if not api then print("[Example] "..err.."\n") return end
+ExecuteInGameThreadWithDelay(1000, function()
+    local ships = api.Fleet.GetMyShips()
+    if ships then print(("己方舰船数 %d\n"):format(#ships)) end
+end)
+```
+
+需要管理器自动处理共享前置时，提交纯 Lua 包供维护者核对。维护者在签名清单条目上写 `"RequiresCore": "1.0.0"`，表示使用 Core 1.x，最低 1.0.0。管理器核对同一游戏、Build 和程序指纹，在玩家确认后一起安装或启用。普通 `modinfo.json` 的 `dependencies` 只用于依赖提示。请勿把前置 DLL 放入功能包。
 
 ## 通过 GitHub 发布更新
 
