@@ -1,11 +1,11 @@
 {
-  // 必填。与资源文件的 ID 或 Lua 模块目录名一致，更新时沿用。
+  // 必填。与资源文件的 ID 或 Lua 模组目录名一致，更新时沿用。
   "id": "example-resource",
   // 必填。可以把 title 换成 name。
   "title": "示例资源包",
   // 必填。填写 Mod 自己的版本。
   "version": "1.2.3",
-  // 必填。资源包填 pak，脚本模块填 script。
+  // 必填。资源包填 pak，脚本模组填 script。
   "type": "pak",
   "description": "在这里说明 Mod 的功能。",
   "authors": ["示例作者"],

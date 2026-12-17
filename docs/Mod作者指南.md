@@ -1,11 +1,11 @@
 # Masada Mod 作者指南
 
-为资源包或脚本模块添加 `modinfo.json` 后，玩家可在管理器里查看作者、版本和游戏兼容信息。填上 GitHub 仓库地址后，玩家还可手动检查作者发布的更新。[下载带中文注释的 modinfo.json 示例](modinfo.json)
+为资源包或脚本模组添加 `modinfo.json` 后，玩家可在管理器里查看作者、版本和游戏兼容信息。填上 GitHub 仓库地址后，玩家还可手动检查作者发布的更新。[下载带中文注释的 modinfo.json 示例](modinfo.json)
 
 ## 打包
 
 - **资源包**　把同名 `.pak`、`.utoc`、`.ucas` 文件放进 ZIP。`id` 与管理器从资源文件识别出的 ID 一致，例如 `example-resource.pak` 对应 `example-resource`。
-- **脚本模块**　把入口放在 `<id>/Scripts/main.lua`，目录名和元数据 `id` 一致。把脚本与资源分开打包。纯 Lua ZIP 可直接导入，含 DLL 的模块通过签名仓安装。
+- **脚本模组**　把入口放在 `<id>/Scripts/main.lua`，目录名和元数据 `id` 一致。把脚本与资源分开打包。纯 Lua ZIP 可直接导入，含 DLL 的模组通过签名仓安装。
 - ZIP 只有一个 Mod 时，把 `modinfo.json` 和可选的 `icon.png` 放在 ZIP 根目录。一个本地导入包包含多个同类型 Mod 时，改用 `modinfo/<id>/modinfo.json` 和同目录的 `icon.png`。每份元数据都应与包内的一个 Mod 对应。
 - `modinfo.json` 使用 UTF-8，支持 `//` 行注释，最大 32 KiB。可选图标用 `icon.png`，最大 64 KiB，宽和高均不得超过 256 像素。
 
@@ -49,13 +49,13 @@ end)
 "dependencies": [{ "id": "NIYEMasadaCore", "min": "1.1.0", "max": "1.*" }]
 ```
 
-启用时管理器会核对已启用前置的版本、游戏和文件。未安装时先从「在线 Mod」安装并启用，手动安装的前置请先核对并接管。本地脚本不会自动安装 DLL。未声明前置的已收录模块会按清单匹配，自己开发的独立脚本请使用独立 ID。请勿将前置 DLL 打入脚本包，也勿将脚本命名为 `NIYEMasadaCore`。
+启用时管理器会核对已启用前置的版本、游戏和文件。未安装时先从「在线 Mod」安装并启用，手动安装的前置请先核对并接管。本地脚本不会自动安装 DLL。未声明前置的已收录模组会按清单匹配，自己开发的独立脚本请使用独立 ID。请勿将前置 DLL 打入脚本包，也勿将脚本命名为 `NIYEMasadaCore`。
 
 需要管理器联动安装共享前置时，提交纯 Lua 包供维护者核对。维护者在签名清单条目上写 `"RequiresCore": "1.0.0"`，表示使用 Core 1.x，最低 1.0.0。管理器核对同一游戏、Build 和程序指纹，在玩家确认后一起安装或启用。
 
 ## 通过 GitHub 发布更新
 
-每个作者更新 ZIP 只装一个资源包或纯 Lua 模块。更新时必须在 `builds` 填写适用的 Steam Build，脚本使用 `<id>/Scripts/main.lua` 路径。带 DLL 的分享包需通过本机签名清单，不能使用第三方作者更新。公开 GitHub Release 的附件须有 SHA-256 `digest`，格式为 `sha256:<64 位十六进制值>`。管理器会核对下载文件的摘要，并检查 ZIP 中 `modinfo.json` 的 `github`、`id`、`version` 是否与此次更新一致。
+每个作者更新 ZIP 只装一个资源包或纯 Lua 模组。更新时必须在 `builds` 填写适用的 Steam Build，脚本使用 `<id>/Scripts/main.lua` 路径。带 DLL 的分享包需通过本机签名清单，不能使用第三方作者更新。公开 GitHub Release 的附件须有 SHA-256 `digest`，格式为 `sha256:<64 位十六进制值>`。管理器会核对下载文件的摘要，并检查 ZIP 中 `modinfo.json` 的 `github`、`id`、`version` 是否与此次更新一致。
 
 | 仓库组织方式 | 发布方式 |
 | --- | --- |
@@ -64,4 +64,4 @@ end)
 
 管理器只查最新正式 Release。多包仓库请在该 Release 中保留仍要提供更新的各个 ZIP。若通用附件和指定 Build 的附件版本相同，请只保留适用的一个，以免同版本产生歧义。
 
-玩家点右侧「检查作者更新」，阅读来源提示并确认后才会查询 GitHub。更新前请让玩家先停用脚本模块，更新完成后由玩家按需启用。作者仓更新与「在线 Mod」的签名仓更新各有自己的入口。
+玩家点右侧「检查作者更新」，阅读来源提示并确认后才会查询 GitHub。更新前请让玩家先停用脚本模组，更新完成后由玩家按需启用。作者仓更新与「在线 Mod」的签名仓更新各有自己的入口。
