@@ -2,16 +2,22 @@
 
 Masada Playtest 的非官方 Mod 管理工具，支持在线安装、本地导入和版本更新。
 
-**[下载标准版 v1.5.8（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.8/MasadaModManager-v1.5.8-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
+**[下载标准版 v1.5.9（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.9/MasadaModManager-v1.5.9-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
 
 > [!IMPORTANT]
-> v1.5.8 已通过本机 Microsoft Defender 扫描，暂无本版 VirusTotal 报告。旧版 v1.5.5 的两条告警仍待复核。[查看文件核对与历史记录](#文件核对)
+> v1.5.9 已通过本机 Microsoft Defender 扫描，暂无本版 VirusTotal 报告。旧版 v1.5.5 的两条告警仍待复核。[查看文件核对与历史记录](#文件核对)
 
 Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 > **玩 CN NVCX 请勿安装「游戏内菜单」。安装后无法进入该服。** 已安装时请先退出游戏，点顶部「游戏内菜单」→「移除内置 Mod」→「确认移除」。移除菜单后，UE4SS 和其他脚本仍可使用。桌面管理器可独立使用。
 
-## v1.5.8 适配 Build 27496805
+## v1.5.9 修复时间开关导出失败
+
+- 选中 MasadaTempo 后点「导出此 Mod」，可分享当前版本的独立包或仅导出开关。「整套 Mod 与配置」也支持 0.1.1 和后续版本。
+- 有签名记录时，接收方可用 1.5.9 或更新的标准版离线核验。首次导入独立包默认停用，整套备份按原开关状态恢复。导入时保留本机已有的 `Tempo.ini`。
+- 没有匹配签名的本地文件也能导出。找不到默认配置时，管理器会先询问是否把个人设置一起打包。
+
+## Build 27496805 使用说明
 
 1. 退出游戏，备份存档。在原管理器点击「管理器更新」，或解压上方标准版。更新程序会保留现有 Mod 与配置。
 2. 在「我的 Mod」停用旧版 Core 和不兼容的脚本，在「游戏内菜单」移除旧菜单。新版游戏暂不支持该菜单。只装汉化与立绘无需 UE4SS，已有旧运行库可在「UE4SS 脚本」中备份并卸载。
@@ -74,18 +80,18 @@ Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 ## 文件核对
 
-2026 年 12 月 18 日，本机 Microsoft Defender 扫描 v1.5.8 标准版 ZIP 和其中的 EXE，均未发现威胁。本次未向 VirusTotal 提交新文件。
+2026 年 12 月 18 日，本机 Microsoft Defender 扫描 v1.5.9 标准版 ZIP 和其中的 EXE，均未发现威胁。本次未向 VirusTotal 提交新文件。
 
 | 文件 | SHA-256 |
 | --- | --- |
-| 标准版 ZIP | `d0dcd4815360ce5ee2dca3fca39153626f944e302a1da5e605adcac992f75fc3` |
-| MasadaModManager.exe | `fae4ff3a0ae2fccd982716e76d947ffecf798619812c7fbf47393e65cbd94b51` |
+| 标准版 ZIP | `e0e23822fa6635187447473e836b72318483898b093a5d1c6e6f6b9a092b239c` |
+| MasadaModManager.exe | `53ba1d9de7bbb57b2aeb24bd0f127923edf1c645bc98feecfcf85c25649f6680` |
 
 **旧版 v1.5.5**　2026 年 12 月 16 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/62baaefd14305803bc63bc7447a740584943c5cfc39f530d04a00bce3528561b/detection)中，APEX 和 Trapmine 将旧版 EXE 标为恶意，64 个引擎未检出，3 个不支持。建议暂缓安装该旧版。单独发布的 [NIYE MasadaCore 1.0.0](https://www.virustotal.com/gui/file/167a8db87dccca7c413e6f9dc2efaa7b14fe7f605142cab1f650c73158000c25/detection) 有一条 Cynet 告警，建议暂缓启用该版本。各报告只对应当次检测的文件。
 
 **旧版 v1.5.4** 2026 年 12 月 15 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/309612ea81ac3b5a6b632f4d081c8cfb4536e7097851a5b2badd172abda450c1/detection)中，APEX 和 Trapmine 将解压后的 MasadaModManager.exe 标为恶意，64 个引擎未检出，3 个不支持。原因待复核，尚不能确认感染或误报。
 
-- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.8)分别核对 ZIP 和解压后的 EXE。
+- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.9)分别核对 ZIP 和解压后的 EXE。
 - **Mod**　[逐文件查看 Lua、DLL 和 UE4SS 报告](https://github.com/nvbinbin/Masada-Mods#文件扫描)。管理器里显示的比例是发出警告的引擎数除以完成检测的引擎数，只对应模组的 DLL。超时、失败和不支持的引擎不计入分母。「无记录」表示没有匹配该文件的报告。
 
 DLL 和脚本可以使用游戏进程的权限读写文件。扫描可能误报或漏报，请只启用来源可信的模组。
