@@ -2,16 +2,24 @@
 
 Masada Playtest 的非官方 Mod 管理工具，支持在线安装、本地导入和版本更新。
 
-**[下载标准版 v1.5.7（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.7/MasadaModManager-v1.5.7-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
+**[下载标准版 v1.5.8（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.8/MasadaModManager-v1.5.8-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
 
 > [!IMPORTANT]
-> v1.5.7 已通过本机 Microsoft Defender 扫描，暂无本版 VirusTotal 报告。旧版 v1.5.5 的两条告警仍待复核。[查看文件核对与历史记录](#文件核对)
+> v1.5.8 已通过本机 Microsoft Defender 扫描，暂无本版 VirusTotal 报告。旧版 v1.5.5 的两条告警仍待复核。[查看文件核对与历史记录](#文件核对)
 
 Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 > **玩 CN NVCX 请勿安装「游戏内菜单」。安装后无法进入该服。** 已安装时请先退出游戏，点顶部「游戏内菜单」→「移除内置 Mod」→「确认移除」。移除菜单后，UE4SS 和其他脚本仍可使用。桌面管理器可独立使用。
 
-## v1.5.7 游戏内模组管理
+## v1.5.8 适配 Build 27496805
+
+1. 退出游戏，备份存档。在原管理器点击「管理器更新」，或解压上方标准版。更新程序会保留现有 Mod 与配置。
+2. 在「我的 Mod」停用旧版 Core 和不兼容的脚本，在「游戏内菜单」移除旧菜单。新版游戏暂不支持该菜单。只装汉化与立绘无需 UE4SS，已有旧运行库可在「UE4SS 脚本」中备份并卸载。
+3. 需要时间开关时，在「在线 Mod」安装或更新 MasadaTempo 0.1.1。管理器核对游戏程序后，为 UE4SS 4.0.0 写入该版本需要的 5.8 兼容设置。保留个人 `Tempo.ini`。如果遇到自定义运行库配置提示，请先备份再核对。
+
+如果已用旧管理器安装了新版 Tempo，且仍提示配置不兼容，可在「UE4SS 脚本」中卸载后恢复运行库。切回 Build 27304004 时，也可以这样恢复旧版默认设置。联机前请先核对服务器版本，CN NVCX 订阅仍为旧版。
+
+## 游戏内模组管理（仅 Build 27304004）
 
 退出游戏，点桌面管理器顶部的「游戏内菜单」。已安装旧版菜单的玩家请选择「更新内置 Mod」。保持桌面管理器运行，可最小化。
 
@@ -31,6 +39,8 @@ Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 ## 在线模组与共享前置
 
+以下扩展适用于 Build 27304004。请在「在线 Mod」核对兼容版本，勿直接套用到 Build 27496805。
+
 周围仓库、小队工业、自律、舰队任务和该死的空间站从 2.0.0 起共用一份 **NIYE MasadaCore**。每个功能包只含 Lua，前置带一个 DLL。信息留存需要 1.1.0 或更高的 1.x 前置。单独更新管理器会保留已有 Mod 的版本和开关。
 
 - **更新单个 Mod**　退出游戏，在「我的 Mod」选中它，点右侧「更新」。核对确认框中的前置和 DLL。管理器会移除对应的旧 DLL，保留原开关和设置。手动安装的旧版请先备份，再核对并接管。
@@ -49,7 +59,7 @@ Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 | **我的 Mod** | 绿色 PAK 表示资源包，紫色 Lua 表示纯脚本，橙色 DLL 或 DLL + Lua 表示含原生代码。选中后可查看作者、兼容性和更新信息。 |
 | **资源包管理** | 「一键排序」按依赖关系和作者建议的优先级排列，同分保持原顺序。支持搜索、批量启停、手动调整和查看资源覆盖。 |
 | **脚本模组** | 拖入纯 Lua 脚本的 ZIP 包即可预览并导入。含 DLL 的模组可从「在线 Mod」安装，详情和确认框中可查看与 DLL 匹配的 VirusTotal 记录。 |
-| **游戏内操作** | 在原版主菜单进入「模组管理」调整开关和顺序。已移除 Ctrl + F10 独立浮层。 |
+| **游戏内操作** | 仅限 Build 27304004。在原版主菜单进入「模组管理」调整开关和顺序。已移除 Ctrl + F10 独立浮层。 |
 | **备份与分享** | 右侧「导出此 Mod」打包原件、资料和图标。点「导出与恢复」可保存整套资源包和配置，或选「恢复备份」找回原件。 |
 
 ## 快速开始
@@ -64,18 +74,18 @@ Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 ## 文件核对
 
-2026 年 12 月 17 日，本机 Microsoft Defender 扫描 v1.5.7 标准版 ZIP 和其中的 EXE，均未发现威胁。本次未向 VirusTotal 提交新文件。
+2026 年 12 月 18 日，本机 Microsoft Defender 扫描 v1.5.8 标准版 ZIP 和其中的 EXE，均未发现威胁。本次未向 VirusTotal 提交新文件。
 
 | 文件 | SHA-256 |
 | --- | --- |
-| 标准版 ZIP | `102095163034c091dc622b97788f6122f3b1f6f237555ddcc4c6fe50381b47be` |
-| MasadaModManager.exe | `c173c55cee2eb5ed36223b109449a0148da5fa38e7190d730272210efeebef66` |
+| 标准版 ZIP | `d0dcd4815360ce5ee2dca3fca39153626f944e302a1da5e605adcac992f75fc3` |
+| MasadaModManager.exe | `fae4ff3a0ae2fccd982716e76d947ffecf798619812c7fbf47393e65cbd94b51` |
 
 **旧版 v1.5.5**　2026 年 12 月 16 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/62baaefd14305803bc63bc7447a740584943c5cfc39f530d04a00bce3528561b/detection)中，APEX 和 Trapmine 将旧版 EXE 标为恶意，64 个引擎未检出，3 个不支持。建议暂缓安装该旧版。单独发布的 [NIYE MasadaCore 1.0.0](https://www.virustotal.com/gui/file/167a8db87dccca7c413e6f9dc2efaa7b14fe7f605142cab1f650c73158000c25/detection) 有一条 Cynet 告警，建议暂缓启用该版本。各报告只对应当次检测的文件。
 
 **旧版 v1.5.4** 2026 年 12 月 15 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/309612ea81ac3b5a6b632f4d081c8cfb4536e7097851a5b2badd172abda450c1/detection)中，APEX 和 Trapmine 将解压后的 MasadaModManager.exe 标为恶意，64 个引擎未检出，3 个不支持。原因待复核，尚不能确认感染或误报。
 
-- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.7)分别核对 ZIP 和解压后的 EXE。
+- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.8)分别核对 ZIP 和解压后的 EXE。
 - **Mod**　[逐文件查看 Lua、DLL 和 UE4SS 报告](https://github.com/nvbinbin/Masada-Mods#文件扫描)。管理器里显示的比例是发出警告的引擎数除以完成检测的引擎数，只对应模组的 DLL。超时、失败和不支持的引擎不计入分母。「无记录」表示没有匹配该文件的报告。
 
 DLL 和脚本可以使用游戏进程的权限读写文件。扫描可能误报或漏报，请只启用来源可信的模组。
