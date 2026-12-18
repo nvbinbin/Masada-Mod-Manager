@@ -21,7 +21,8 @@
 | `github` | 选填，格式为 `https://github.com/owner/repo`。填写实际发布该 Mod 的公开仓库地址。 |
 | `icon` | 提供图标时填 `icon.png`，将文件放在元数据同级。 |
 | `dependencies` | 选填。每项填目标 Mod 的 `id`，可用 `exact` 指定版本或用 `min`、`max` 填写版本范围。支持 `2.*` 和 `2.1.*`。`optional` 表示可选，`incompatible` 表示互斥。 |
-| `clientSideOnly`、`serverSideOnly`、`saveGameAltering` | 按实际情况填写布尔值，分别标注仅客户端、仅服务端及会修改存档。 |
+| `clientSideOnly`、`serverSideOnly` | 仅客户端填 `true, false`，仅服务端填 `false, true`，双端皆需请明确填写 `false, false`。不能同时为 `true`。省略两项表示未声明。 |
+| `saveGameAltering` | 会修改存档时设为 `true`。 |
 
 一键排序会把依赖其他包的资源放在所依赖的包上方，再按优先级从高到低排列，同分保留原顺序。检测到循环依赖时保留原列表。依赖和冲突会在列表提示，普通依赖只作提示。必需的 NIYE MasadaCore 在本地脚本启用时核验。
 
