@@ -2,18 +2,18 @@
 
 Masada Playtest 的非官方 Mod 管理工具，支持在线安装、本地导入和版本更新。
 
-**[下载标准版 v1.5.14（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.14/MasadaModManager-v1.5.14-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
+**[下载标准版 v1.5.15（ZIP）](https://github.com/nvbinbin/Masada-Mod-Manager/releases/download/v1.5.15/MasadaModManager-v1.5.15-win-x64.zip)**　·　[所有版本](https://github.com/nvbinbin/Masada-Mod-Manager/releases)　·　[浏览 Mod](https://github.com/nvbinbin/Masada-Mods)
 
 > [!IMPORTANT]
-> v1.5.14 已通过本机 Microsoft Defender 扫描，暂无本版 VirusTotal 报告。旧版 v1.5.5 的两条告警仍待复核。[查看文件核对与历史记录](#文件核对)
+> v1.5.15 已通过本机 Microsoft Defender 扫描，暂无本版 VirusTotal 报告。旧版 v1.5.5 的两条告警仍待复核。[查看文件核对与历史记录](#文件核对)
 
 Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 > **玩 CN NVCX 请勿安装「游戏内菜单」。安装后无法进入该服。** 已安装时请先退出游戏，点顶部「游戏内菜单」→「移除内置 Mod」→「确认移除」。移除菜单后，UE4SS 和其他脚本仍可使用。桌面管理器可独立使用。
 
-## v1.5.14 适配 Build 27591072
+## v1.5.15 适配 Build 27614347
 
-退出游戏并备份存档。先在「管理器更新」升级到 1.5.14，再在「在线 Mod」选择 **最新兼容版**，到「我的 Mod」点击 **一键更新**。使用共享前置的玩家请同时更新 NIYE MasadaCore 1.1.4 和依赖它的模组。
+退出游戏并备份存档。使用 Build 27614347 时请先停用「舰船装配」和「势力界面优化」，这两款仅适配到 27591072。然后在「管理器更新」升级到 1.5.15，再在「在线 Mod」选择 **最新兼容版**，到「我的 Mod」点击 **一键更新**。使用共享前置的玩家请同时更新 NIYE MasadaCore 1.1.5 和依赖它的模组。
 
 ## 一键更新与并行下载
 
@@ -29,7 +29,7 @@ Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 2. 在「在线 Mod」选择 **最新兼容版**，回到「我的 Mod」点「一键更新」。核对需要配套升级的 NIYE MasadaCore 和依赖模组。仅使用汉化和立绘时无需 UE4SS。
 3. 在「我的 Mod」核对版本与开关。未更新的旧脚本请先停用，旧版游戏内菜单请在「游戏内菜单」中移除。请保留个人 `Tempo.ini`。
 
-管理器支持 Build 27591072、27527022、27504736 和 27496805，分别核对 Steam Build 和游戏程序。四个版本使用同一套 UE4SS 4.0.0 兼容设置。遇到自定义配置提示时请先备份再核对。联机前请确认主机版本。
+管理器支持 Build 27614347、27591072、27527022、27504736 和 27496805，分别核对 Steam Build 和游戏程序。五个版本使用同一套 UE4SS 4.0.0 兼容设置。遇到自定义配置提示时请先备份再核对。联机前请确认主机版本。
 
 ## v1.5.10 查看运行环境
 
@@ -112,18 +112,18 @@ Windows x64 便携版，解压即可运行。需要 .NET Framework 4.8。
 
 ## 文件核对
 
-2026 年 12 月 22 日，本机 Microsoft Defender 扫描 v1.5.14 标准版 ZIP 和其中的 EXE，均未发现威胁。本次未向 VirusTotal 提交新文件。
+2026 年 12 月 23 日，本机 Microsoft Defender 扫描 v1.5.15 标准版 ZIP 和其中的 EXE，均未发现威胁。本次未向 VirusTotal 提交新文件。
 
 | 文件 | SHA-256 |
 | --- | --- |
-| 标准版 ZIP | `17dd01ded2677abff8f8357d791eead19f5199fa0e5e35a54fcd77f73c13d61d` |
-| MasadaModManager.exe | `3eec906a1635382dfe9a6af381695f44aede9d1a7382e3f2620712a526cdecb0` |
+| 标准版 ZIP | `2ee29219ae1877588f9800734ff972d2217207d01ba821330f9f9804a050b3cf` |
+| MasadaModManager.exe | `707879847a4177ec36c60134301a674e0f3af2ff414e4f242619b5d2bb1a3cbc` |
 
 **旧版 v1.5.5**　2026 年 12 月 16 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/62baaefd14305803bc63bc7447a740584943c5cfc39f530d04a00bce3528561b/detection)中，APEX 和 Trapmine 将旧版 EXE 标为恶意，64 个引擎未检出，3 个不支持。建议暂缓安装该旧版。单独发布的 [NIYE MasadaCore 1.0.0](https://www.virustotal.com/gui/file/167a8db87dccca7c413e6f9dc2efaa7b14fe7f605142cab1f650c73158000c25/detection) 有一条 Cynet 告警，建议暂缓启用该版本。各报告只对应当次检测的文件。
 
 **旧版 v1.5.4** 2026 年 12 月 15 日的 [VirusTotal 报告](https://www.virustotal.com/gui/file/309612ea81ac3b5a6b632f4d081c8cfb4536e7097851a5b2badd172abda450c1/detection)中，APEX 和 Trapmine 将解压后的 MasadaModManager.exe 标为恶意，64 个引擎未检出，3 个不支持。原因待复核，尚不能确认感染或误报。
 
-- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.14)分别核对 ZIP 和解压后的 EXE。
+- **管理器**　请对照[发行页](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.15)分别核对 ZIP 和解压后的 EXE。
 - **Mod**　[逐文件查看 Lua、DLL 和 UE4SS 报告](https://github.com/nvbinbin/Masada-Mods#文件扫描)。管理器里显示的比例是发出警告的引擎数除以完成检测的引擎数，只对应模组的 DLL。超时、失败和不支持的引擎不计入分母。「无记录」表示没有匹配该文件的报告。
 
 DLL 和脚本可以使用游戏进程的权限读写文件。扫描可能误报或漏报，请只启用来源可信的模组。
